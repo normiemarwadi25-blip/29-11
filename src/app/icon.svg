@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fff4f6" />
+      <stop offset="100%" stop-color="#fbd2dc" />
+    </radialGradient>
+    <linearGradient id="heart" x1="16" y1="12" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff8fab" />
+      <stop offset="50%" stop-color="#e75480" />
+      <stop offset="100%" stop-color="#c23361" />
+    </linearGradient>
+    <radialGradient id="shine" cx="35%" cy="32%" r="30%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.7" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="18" fill="url(#bg)" />
+  <path
+    d="M32 51.5C32 51.5 11.5 39 11.5 23.8C11.5 16.9 16.9 12 22.8 12C26.7 12 30.1 14 32 17.1C33.9 14 37.3 12 41.2 12C47.1 12 52.5 16.9 52.5 23.8C52.5 39 32 51.5 32 51.5Z"
+    fill="url(#heart)"
+  />
+  <path
+    d="M32 51.5C32 51.5 11.5 39 11.5 23.8C11.5 16.9 16.9 12 22.8 12C26.7 12 30.1 14 32 17.1C33.9 14 37.3 12 41.2 12C47.1 12 52.5 16.9 52.5 23.8C52.5 39 32 51.5 32 51.5Z"
+    fill="url(#shine)"
+  />
+</svg>
