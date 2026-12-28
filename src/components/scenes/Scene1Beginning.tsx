@@ -218,7 +218,7 @@ export function Scene1Beginning({ onNext }: Scene1BeginningProps) {
         className="relative z-10 max-w-2xl"
       >
         <p className="mb-3 text-[11px] font-medium uppercase tracking-[0.28em] text-[#a55c74]/85">
-          For {loveStoryConfig.recipientName}
+          {loveStoryConfig.opening.eyebrow}
         </p>
         <h1 className="font-script text-5xl leading-[1.15] text-[#8f2447] drop-shadow-[0_2px_16px_rgba(255,255,255,0.75)] sm:text-7xl">
           {loveStoryConfig.opening.heading}

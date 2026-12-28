@@ -206,7 +206,7 @@ export function Scene6LoveLetter({ onNext, onCelebrate }: Scene6LoveLetterProps)
                 </motion.div>
               </button>
               <span className="mt-5 text-xs font-medium tracking-wide text-[#9a6073]">
-                For {loveStoryConfig.recipientName} · Sealed with love
+                {letter.envelopeLabel}
               </span>
             </motion.div>
           ) : (

@@ -11,9 +11,7 @@ import { Scene1Beginning } from "@/components/scenes/Scene1Beginning";
 import { Scene2LoveTree } from "@/components/scenes/Scene2LoveTree";
 import { Scene3Dedication } from "@/components/scenes/Scene3Dedication";
 import { Scene4MagicalDoor } from "@/components/scenes/Scene4MagicalDoor";
-import { Scene5Memories } from "@/components/scenes/Scene5Memories";
 import { Scene6LoveLetter } from "@/components/scenes/Scene6LoveLetter";
-import { Scene7Reasons } from "@/components/scenes/Scene7Reasons";
 import { Scene8FinalSurprise } from "@/components/scenes/Scene8FinalSurprise";
 
 const SCENE_MOODS: ParticleMood[] = [
@@ -21,11 +19,11 @@ const SCENE_MOODS: ParticleMood[] = [
   "sunset",
   "dedication",
   "burgundy",
-  "pastel",
   "parchment",
-  "lavender",
   "golden",
 ];
+
+const LAST_SCENE_INDEX = SCENE_MOODS.length - 1;
 
 function StoryOrchestrator() {
   const { startMusic } = useAudio();
@@ -36,7 +34,6 @@ function StoryOrchestrator() {
   const [maxReachedScene, setMaxReachedScene] = useState(0);
   const [direction, setDirection] = useState(1);
   const [replayCount, setReplayCount] = useState(0);
-  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
   // Brief romantic loading heart reveal
   useEffect(() => {
@@ -60,11 +57,10 @@ function StoryOrchestrator() {
 
   const goToScene = useCallback(
     (next: number) => {
-      const clamped = Math.max(0, Math.min(7, next));
+      const clamped = Math.max(0, Math.min(LAST_SCENE_INDEX, next));
       setDirection(clamped >= scene ? 1 : -1);
       setScene(clamped);
       setMaxReachedScene((prev) => Math.max(prev, clamped));
-      setIsLightboxOpen(false);
     },
     [scene]
   );
@@ -94,14 +90,13 @@ function StoryOrchestrator() {
     setDirection(-1);
     setReplayCount((c) => c + 1);
     setScene(0);
-    setIsLightboxOpen(false);
   }, [celebrate]);
 
-  // Subtle global keyboard navigation when not inside lightbox
+  // Subtle global keyboard navigation
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (isLoading || isLightboxOpen) return;
-      if (e.key === "ArrowDown" && scene < 7 && scene !== 0 && scene !== 3) {
+      if (isLoading) return;
+      if (e.key === "ArrowDown" && scene < LAST_SCENE_INDEX && scene !== 0 && scene !== 3) {
         handleNext();
       }
       if (e.key === "ArrowUp" && scene > 0) {
@@ -110,7 +105,7 @@ function StoryOrchestrator() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [handleBack, handleNext, isLightboxOpen, isLoading, scene]);
+  }, [handleBack, handleNext, isLoading, scene]);
 
   const isDarkScene = scene === 3;
   const mood = SCENE_MOODS[scene] ?? "cream";
@@ -126,17 +121,8 @@ function StoryOrchestrator() {
       case 3:
         return <Scene4MagicalDoor onNext={handleNext} />;
       case 4:
-        return (
-          <Scene5Memories
-            onNext={handleNext}
-            onLightboxChange={setIsLightboxOpen}
-          />
-        );
-      case 5:
         return <Scene6LoveLetter onNext={handleNext} onCelebrate={celebrate} />;
-      case 6:
-        return <Scene7Reasons onNext={handleNext} onCelebrate={celebrate} />;
-      case 7:
+      case 5:
         return (
           <Scene8FinalSurprise onReplay={handleReplay} onCelebrate={celebrate} />
         );
@@ -152,18 +138,16 @@ function StoryOrchestrator() {
       <AmbientParticles mood={mood} />
       <HeartConfetti ref={confettiRef} />
 
-      {!isLightboxOpen && (
-        <StoryChrome
-          currentScene={scene}
-          maxReachedScene={maxReachedScene}
-          isDark={isDarkScene}
-          onGoBack={handleBack}
-          onSelectScene={(target) => {
-            startMusic();
-            goToScene(target);
-          }}
-        />
-      )}
+      <StoryChrome
+        currentScene={scene}
+        maxReachedScene={maxReachedScene}
+        isDark={isDarkScene}
+        onGoBack={handleBack}
+        onSelectScene={(target) => {
+          startMusic();
+          goToScene(target);
+        }}
+      />
 
       <AnimatePresence mode="wait" custom={direction}>
         <motion.div
